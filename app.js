@@ -3,16 +3,31 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 function menu(open){
  $('#nav').classList.toggle('open',open);
  $('#burger').setAttribute('aria-expanded',String(open));
+ $('#burger').setAttribute('aria-label',open?'Close menu':'Menu');
 }
 $('#burger').onclick=()=>menu(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#burger'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-const nav=$$('nav a');
-function highlight(){
- let current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=140).pop()||nav[0];
- nav.forEach(a=>{a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+
+$('#nav').addEventListener('focusout',e=>{
+ if(!$('#nav').contains(e.relatedTarget) && e.relatedTarget!==$('#burger')) menu(false);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape' && $('#burger').getAttribute('aria-expanded')==='true'){
+  menu(false);$('#burger').focus();
+ }
+});
+if($('#research')){
+ const home=$('nav a[href="#about"]'),projectsLink=$('nav a[href="#research"]');
+ function readingSection(){
+   const inResearch=$('#research').getBoundingClientRect().top<=142;
+   [home,projectsLink].forEach((a,i)=>{
+     if(i===Number(inResearch)) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ window.addEventListener('scroll',readingSection,{passive:true});
+ readingSection();
 }
-window.addEventListener('scroll',highlight,{passive:true});highlight();
 function choose(parent,selected){$$(parent+' button').forEach(b=>b.setAttribute('aria-pressed',String(b===selected)))}
 const modal=$('#modal'),content=$('#content');
 function openPanel(html,wide=false){
@@ -21,6 +36,14 @@ function openPanel(html,wide=false){
 $('#dismiss').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 modal.onclose=()=>content.replaceChildren();
+$$('.enlarge').forEach(btn=>btn.onclick=()=>{
+ const image=btn.querySelector('img').cloneNode();
+ image.removeAttribute('width'); image.removeAttribute('height');
+ image.className='media';
+ openPanel('<h2 id="mtitle">TRIO Upward Bound</h2>'+image.outerHTML+
+  '<p>Engineering fundamentals at the University of Louisiana at Lafayette.</p>',true);
+});
+if($('#cards')){
 $('#watch').onclick=()=>{
  openPanel('<h2 id="mtitle">Research reel</h2><video class="media" controls autoplay playsinline muted aria-label="Silent lab footage with on-screen descriptions" src="assets/reel.mp4"></video><details><summary>Video description</summary><p>Fluorescence microscopy brings cells into focus at different depths. Two nozzles print hydrogel in a dish. A CAD animation assembles an adhesive joint fixture. A motorized winding system collects polymer fibers for reinforced adhesives.</p></details>',true);
 };
@@ -32,10 +55,11 @@ function renderProjects(group){
  const cards=$('#cards');cards.replaceChildren();
  const filtered=group==='Featured'?projects.slice(0,3):group==='All'?projects:projects.filter(p=>p.group===group);
  filtered.forEach((p,i)=>{
-   let card=document.createElement('button');card.className='card';card.style.animationDelay=i*.04+'s';
+   let card=document.createElement('button');card.className='card';card.style.animationDelay=Math.min(i,4)*.045+'s';
    card.innerHTML='<span class="cover '+p.cover+'"></span><span class="plus">'+icon('plus')+'</span><span class="cardbody"><span class="tag">'+p.area+'</span><span class="title">'+p.title+'</span><span class="desc">'+p.summary+'</span></span>';
    card.onclick=()=>showProject(p);cards.append(card)
  });
+ $('#show').setAttribute('aria-expanded',group==='All');
  $('#show').innerHTML=group==='All'?'Show featured projects':icon('plus')+'View all projects';
  $('#show').onclick=()=>{
    const collapse=group==='All';choose('#research .filters',collapse?$('#research .filters button'):null);
@@ -45,15 +69,29 @@ function renderProjects(group){
 }
 $$('#research .filters button').forEach(b=>b.onclick=()=>{choose('#research .filters',b);renderProjects(b.textContent)});
 renderProjects('Featured');
-const search=$('#search'),year=$('#year'),all=$('#allpapers');
-function renderPapers(expanded=false){
- const key=search.value.trim().toLowerCase(),filtered=papers.filter(p=>(!year.value||p[0]==year.value)&&p.join(' ').toLowerCase().includes(key));
- const showAll=expanded||!!key||!!year.value;
- $('#list').innerHTML=filtered.slice(0,showAll?papers.length:4).map(([date,title,authors,journal,doi])=>'<article class="paper"><b>'+date+'</b><div><h3>'+title+'</h3><p>'+authors.replace('A. Istiak','<strong>A. Istiak</strong>')+'</p><em>'+journal+'</em></div><a href="https://doi.org/'+doi+'" target="_blank" rel="noopener" aria-label="Read '+title+'">Read paper</a></article>').join('')||'<p>No matching papers. Try a different title or year.</p>';
- all.hidden=Boolean(year.value||key);all.textContent=expanded?'Show fewer papers':'View all '+papers.length+' papers';
- all.onclick=()=>{renderPapers(!expanded);if(expanded)$('#publications').scrollIntoView()}
 }
-search.oninput=year.onchange=()=>renderPapers();renderPapers();
+if($('#list')){
+ const search=$('#search'), year=$('#year'), all=$('#allpapers'), reset=$('.reset');
+ let expanded=false;
+ function renderPapers(){
+  const key=search.value.trim().toLowerCase();
+  const filtered=papers.filter(p=>(!year.value||p[0]==year.value)&&p.join(' ').toLowerCase().includes(key));
+  const active=!!(key||year.value), visible=active||expanded?filtered:filtered.slice(0,4);
+  $('#paperTotal').textContent='Showing '+visible.length+' of '+papers.length+' papers';
+  reset.hidden=!active;
+  $('#list').innerHTML=visible.map(([date,title,authors,journal,doi])=>
+   '<article class="paper"><time>'+date+'</time><div><h3><a target="_blank" rel="noopener" href="https://doi.org/'+doi+'">'+title+'</a></h3>'+
+   '<p>'+authors.replace('A. Istiak','<strong>A. Istiak</strong>')+'</p><em>'+journal+'</em></div>'+
+   '<a class="textlink" href="https://doi.org/'+doi+'" target="_blank" rel="noopener" aria-label="Read '+title+'">'+icon('book')+'Read paper</a></article>'
+  ).join('')||'<p>No papers match these filters. Try another title or year.</p>';
+  all.hidden=active||papers.length<=4;
+  all.textContent=expanded?'Show fewer papers':'View all '+papers.length+' papers';
+ }
+ all.onclick=()=>{expanded=!expanded;renderPapers();if(!expanded)$('#publications').scrollIntoView()};
+ reset.onclick=()=>{year.value=search.value='';renderPapers();search.focus()};
+ search.oninput=year.onchange=renderPapers;renderPapers();
+}
+if($('#gallery')){
 const photos=[
  ['talk','Three Minute Thesis, UL Lafayette','First place and People’s Choice Award, 2025'],
  ['lab','Histology training','New Iberia Research Center, Louisiana'],
@@ -64,7 +102,7 @@ const photos=[
 ];
 function photo(i){
  let [f,t,c]=photos[i],img='<img loading="lazy" alt="'+t+'" src="assets/'+f+'.webp">';
- $('.galleryPhoto').innerHTML=img;
+ $('.galleryPhoto').innerHTML=img;$('.galleryPhoto').setAttribute('aria-label','Enlarge '+t);
  $('figcaption').innerHTML='<strong>'+t+'</strong>'+c;
  $('.galleryPhoto').onclick=()=>openPanel('<h2 id="mtitle">'+t+'</h2>'+img.replace('loading="lazy"','class="media"')+'<p>'+c+'</p>',true);
  choose('#thumbs',$$('#thumbs button')[i])
@@ -96,6 +134,8 @@ Honors:[
 };
 function timeline(key){$('#timeline').innerHTML=career[key].map(([d,t,c])=>'<article><time>'+d+'</time><h3>'+t+'</h3><span>'+c+'</span></article>').join('')}
 timeline('Roles');$$('#career button').forEach(b=>b.onclick=()=>{choose('#career',b);timeline(b.textContent)});
+}
+if($('#wave')){
 const wave=$('#wave'),ctx=wave.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function draw(t=0){
@@ -112,15 +152,15 @@ function draw(t=0){
      let y=h*(.66+.18*Math.sin(a)+.085*Math.sin(b)+.37*(v-.5)-.11*Math.cos(q*7+v*2));
      pts.push([x,y])
    }
-   ctx.lineWidth=.7;ctx.strokeStyle='rgba(50,191,238,'+(.12+.23*Math.sin(v*Math.PI))+')';
+   ctx.lineWidth=.7;ctx.strokeStyle='rgba(47,211,218,'+(.12+.23*Math.sin(v*Math.PI))+')';
    ctx.beginPath();pts.forEach(([x,y],i)=>{if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke();
    ctx.beginPath();
    pts.forEach(([x,y],i)=>{if(j){ctx.moveTo(x,y);ctx.lineTo(...prev[i]);if(i&&j%2===0)ctx.lineTo(...pts[i-1])}});
-   ctx.strokeStyle='rgba(71,205,254,.14)';ctx.stroke();
+   ctx.strokeStyle='rgba(71,205,254,.11)';ctx.stroke();
    ctx.fillStyle='rgba(99,234,250,'+(.32+.48*Math.sin(Math.PI*v))+')';ctx.beginPath();
    pts.forEach(([x,y],i)=>{let r=((i*13+7*j)%43===0)?1.8:.86;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2)});ctx.fill();prev=pts
  }
- for(let i=1;i<80;i++){
+ for(let i=1;i<45;i++){
    let x=((i*97)%151)/151*w,y=h*((i*43)%83)/83+Math.sin(t*.4+i)*6,r=i%5==0?1.9:.86;
    ctx.fillStyle='rgba(104,217,255,'+(.34+.25*Math.sin(i+t*.36))+')';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()
  }
@@ -128,7 +168,8 @@ function draw(t=0){
 let timer;
 function animate(){clearInterval(timer);draw();if(!reduce.matches&&!document.hidden)timer=setInterval(()=>{if(wave.getBoundingClientRect().bottom>0&&!modal.open)draw(performance.now()/1000)},66)}
 window.addEventListener('resize',animate);document.addEventListener('visibilitychange',animate);reduce.addEventListener('change',animate);animate();
-
+}
+if($('#records')){
 const eventYear=$('#eventYear'),eventType=$('#type'),eventSearch=$('#eventSearch'),expandEvents=$('#expandEvents');
 [...new Set(events.map(e=>e[0]))].forEach(y=>eventYear.add(new Option(y,y)));
 function eventPhoto(i){
@@ -136,23 +177,29 @@ function eventPhoto(i){
  openPanel('<h2 id="mtitle">'+venue+' · '+date+'</h2><img class="media" src="assets/'+pic+'.webp" alt="'+title+'"><p>'+title+'</p>',true);
 }
 $$('[data-event]').forEach(b=>b.onclick=()=>eventPhoto(+b.dataset.event));
-function showEvents(full=false){
+let limit=6;
+function showEvents(){
  const key=eventSearch.value.trim().toLowerCase(),filter=eventType.value;
  const matches=events.filter(e=>(!eventYear.value||e[0]==eventYear.value)&&(!filter||e[1]===filter)&&(!key||e.join(' ').toLowerCase().includes(key)));
- const filtered=Boolean(filter||key||eventYear.value);
- const visible=filtered||full?matches:[events[0],events[1],events[5],events[9]];
+ const visible=matches.slice(0,limit);
+ $('#eventTotal').textContent='Showing '+visible.length+' of '+matches.length+' '+(matches.length===1?'entry':'entries');
+ $('.reset').hidden=!(filter||key||eventYear.value);
  $('#records').innerHTML=visible.map(e=>{
  const [year,kind,name,venue,place,byline,prize,image]=e;
  return '<article class="event"><div><time>'+year+'</time><span class="format">'+(kind==='Session'?'Poster match':kind)+'</span></div><div><h3>'+name+'</h3>'+(byline?'<p>'+byline.replace('A. Istiak','<b>A. Istiak</b>')+'</p>':'')+'<p class="venue">'+venue+(place?' · '+place:'')+'</p>'+(prize?'<strong>'+prize+'</strong>':'')+'</div>'+(image?'<button data-photo="'+events.indexOf(e)+'" aria-label="View photo from '+venue+' '+year+'">View photo</button>':'')+'</article>';
  }).join('')||'<p>No matching entries. Try another topic, year or format.</p>';
  $$('[data-photo]').forEach(b=>b.onclick=()=>eventPhoto(+b.dataset.photo));
- $$('.counts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===filter));
- expandEvents.textContent=filtered?'Clear filters':full?'Show highlights':'View all '+events.length+' entries';
- expandEvents.onclick=()=>{if(filtered||full){eventYear.value=eventType.value=eventSearch.value='';showEvents();$('#conferences').scrollIntoView()}else showEvents(true)};
+ expandEvents.hidden=matches.length<=6;
+ expandEvents.textContent=matches.length>limit?'Show more entries':'Show fewer entries';
+ expandEvents.onclick=()=>{
+   if(matches.length>limit){limit+=8;showEvents()}
+   else{limit=6;showEvents();$('.tools').scrollIntoView()}
+ };
 }
-eventSearch.oninput=eventType.onchange=eventYear.onchange=()=>showEvents();
-$$('.counts button').forEach(b=>b.onclick=()=>{eventYear.value=eventSearch.value='';eventType.value=eventType.value===b.dataset.group?'':b.dataset.group;showEvents()});
+$('.reset').onclick=()=>{eventYear.value=eventType.value=eventSearch.value='';limit=6;showEvents();eventSearch.focus()};
+eventSearch.oninput=eventType.onchange=eventYear.onchange=()=>{limit=6;showEvents()};
 showEvents();
+}
 const films={examples:['Finite element simulations','Five examples from the deal.II library, visualized in ParaView. Steps 4, 5, 38, 69 and 70 show how the computational geometry and the solution change across examples.'],spinning:['Melt spinning','A robotic arm feeds polymer to an extruder while a motor rotates the collecting mandrel.'],winding:['Filament winding','The motor drives a mandrel while a guide lays the fiber along its length.']};
 $$('[data-film]').forEach(b=>b.onclick=()=>{
  const f=b.dataset.film,[title,caption]=films[f];
@@ -160,10 +207,10 @@ $$('[data-film]').forEach(b=>b.onclick=()=>{
 });
 function anchorDetails(){
  const item=document.getElementById(location.hash.slice(1));
- if(item?.tagName==='DETAILS')item.open=true;
- if(location.hash==='#education'||location.hash==='#honors'){
+ if(item?.tagName==='DETAILS'){item.open=true;item.scrollIntoView()}
+ if($('#career')&&(location.hash==='#education'||location.hash==='#honors')){
    $$('#career button')[location.hash==='#education'?1:2].click();
-   $('#experience').scrollIntoView();
+   $('#career').scrollIntoView();
  }
 }
 window.addEventListener('hashchange',anchorDetails);anchorDetails();

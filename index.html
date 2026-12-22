@@ -8,10 +8,20 @@
 <meta name="theme-color" content="#061426">
 <meta property="og:title" content="Asif Istiak, Ph.D. | Research &amp; Engineering">
 <meta property="og:description" content="Musculoskeletal biomechanics, computational modeling and biomedical design.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=5">
+<script>
+    // Preserve links shared before each section had a dedicated page.
+    const legacy = {"teaching": "teaching.html", "dealii": "teaching.html", "upward": "teaching.html", "publications": "publications.html", "conferences": "conferences.html", "experience": "experience.html", "education": "experience.html", "honors": "experience.html", "activities": "experience.html", "library": "resources.html"};
+    function followLegacyLink() {
+      const name = location.hash.slice(1);
+      if (Object.hasOwn(legacy, name)) location.replace(legacy[name] + location.hash);
+    }
+    followLegacyLink();
+    addEventListener('hashchange',followLegacyLink);
+</script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=6">
 <link rel="preload" href="assets/700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/portrait.webp" as="image">
-<script defer src="portfolio.js?v=5"></script><script defer src="events.js"></script><script defer src="app.js"></script>
+<script defer src="portfolio.js?v=5"></script><script defer src="app.js?v=6"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -25,14 +35,26 @@
 <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 4.5-7.5 12-7.5 12S4.5 14.5 4.5 10a7.5 7.5 0 1 1 15 0"/><circle cx="12" cy="10" r="2.7"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c3-1 7 0 10 2 3-2 7-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></symbol>
+<symbol id="searchicon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="listicon" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
 </defs>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="#about"><img src="mark.svg" alt="" width="43" height="38">Asif Istiak</a>
-<nav id="nav" aria-label="Main"><a class="active" href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#conferences">Conferences</a><a href="#teaching">Teaching</a><a href="#experience">Experience</a><a href="#library">Library</a></nav>
-<a class="btn contact" href="#contact"><svg><use href="#mail"/></svg>Get in touch</a>
+<a class="brand" href="./" aria-label="Asif Istiak home"><img src="mark.svg" alt="" width="43" height="38">Asif Istiak</a>
 <button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+<nav id="nav" aria-label="Main">
+<a href="#about" aria-current="page">Home</a>
+<a href="#research">Research</a>
+<a href="teaching.html">Teaching</a>
+<a href="publications.html">Publications</a>
+<a href="conferences.html">Conferences</a>
+<a href="experience.html">Experience</a>
+<a href="resources.html">Library</a>
+</nav>
+<a class="btn contact" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</a>
 </div></header>
 <main id="main">
 <section class="hero" id="about">
@@ -42,89 +64,41 @@
 <defs><clipPath id="suit"><path d="M407 1764Q406 1730 431 1670L462 1587Q442 1527 478 1476Q469 1423 496 1368L564 1202 590 1126Q594 1108 625 1102L790 1053Q830 1040 875 1013L938 981 957 931 973 907 958 822Q904 777 893 705Q869 706 866 684L867 647Q851 618 865 578L858 545Q858 526 881 531L873 487 863 457 865 447 857 422 866 378 861 349 864 315 873 274 893 251 933 205 948 182 986 160 1010 145 1050 143 1096 139 1119 140 1138 136 1176 148 1196 157 1217 174 1240 192 1266 211 1293 231 1310 251 1314 275 1305 302 1321 310 1335 323 1346 344 1345 373 1336 408 1338 429 1332 474 1334 486 1322 526Q1347 519 1346 548L1355 583Q1357 606 1337 654Q1338 708 1296 693L1276 762 1275 824Q1292 827 1301 840Q1320 843 1346 884L1377 920Q1401 931 1404 942L1509 986 1578 1009 1647 1026 1712 1049Q1754 1059 1761 1127L1771 1221 1785 1310 1801 1412 1819 1595 1819 1680 1812 1764Z"/></clipPath></defs>
 <image href="assets/portrait.webp" width="2047" height="1763" clip-path="url(#suit)"/>
 </svg></div></div>
+
 <div class="wrap intro">
-<div class="kicker">Mechanical Engineer &amp; Researcher</div>
+<div class="kicker">Mechanical engineer &amp; researcher</div>
 <h1>Asif Istiak<span>, Ph.D.</span></h1>
 <div class="role">Research Fellow at <strong><a href="https://www.mayo.edu/research/labs/motion-analysis/overview">Mayo Clinic</a></strong></div>
-<p>I study how muscles generate force and how cartilage withstands load. My work combines clinical measurements, computational modeling and materials design.</p>
-<div class="actions"><a class="btn fill" href="Asif-Istiak-CV.pdf" download><svg><use href="#download"/></svg>Download CV</a><button class="btn outline" id="watch"><svg><use href="#play"/></svg>Watch research reel</button></div>
+<p>I use surgical measurements, lab experiments and computer models to study how muscles generate force and how cartilage carries load.</p>
+<div class="actions"><a class="btn fill" href="Asif-Istiak-CV.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download CV</a><button class="btn outline" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>Research reel</button></div>
 <div class="social">
 <a aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/asif-istiak/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg></a>
 <a aria-label="Google Scholar" title="Google Scholar" href="https://scholar.google.com/citations?user=5C4HMT0AAAAJ" target="_blank" rel="noopener"><svg><use href="#scholar"/></svg></a>
 <a aria-label="GitHub" title="GitHub" href="https://github.com/asif-istiak" target="_blank" rel="noopener"><svg><use href="#github"/></svg></a>
 <div class="location"><svg><use href="#pin"/></svg>Rochester, MN</div>
 </div>
-</div></section>
+</div>
+</section>
 <section id="research" class="block wrap">
-<div class="sectionhead"><div><div class="kicker">Portfolio</div><h2>Research &amp; engineering</h2></div>
+<div class="sectionhead"><h2>Research &amp; engineering</h2>
 <div class="filters" role="group" aria-label="Show projects"><button aria-pressed="true">Featured</button><button aria-pressed="false">Biomechanics</button><button aria-pressed="false">Engineering</button></div></div>
 <div id="cards" aria-live="polite"></div>
-<div class="more"><button id="show" class="btn small"></button></div>
+<div class="more"><button id="show" class="btn small" aria-controls="cards">View all projects</button></div>
 </section>
-<section id="publications" class="block tinted"><div class="wrap">
-<div class="sectionhead"><div><div class="kicker">Peer-reviewed work</div><h2>Publications</h2></div><a class="btn small" href="https://scholar.google.com/citations?user=5C4HMT0AAAAJ" target="_blank" rel="noopener"><svg><use href="#scholar"/></svg>Google Scholar</a></div>
-<div class="tools"><input id="search" type="search" placeholder="Search papers by title, author or journal" aria-label="Search publications">
-<label><select aria-label="Publication year" id="year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label></div>
-<div id="list" aria-live="polite"></div>
-<div class="more"><button class="btn small" id="allpapers"></button></div>
-</div></section>
-<section id="conferences" class="wrap block">
-<div class="sectionhead"><div><div class="kicker">Scientific exchange</div><h2>Conferences &amp; posters</h2></div>
-<a class="btn small" href="Asif-Istiak-Conferences.pdf" download><svg><use href="#download"/></svg>Conference record</a></div>
-<div class="meetings">
-<button data-event="0"><img src="assets/ors.webp" loading="lazy" alt="Asif Istiak and colleagues with their poster at ORS"><strong>ORS 2026</strong><span>North Carolina, USA</span></button>
-<button data-event="5"><img src="assets/icrs.webp" loading="lazy" alt="World Congress presentation and photographs"><strong>ICRS 2025</strong><span>Boston, USA</span></button>
-<button data-event="29"><img src="assets/research.webp" loading="lazy" alt="Asif Istiak presenting his adhesive research"><strong>KSME 2021</strong><span>Jeju, South Korea</span></button>
-</div>
-<div class="tools"><input id="eventSearch" type="search" placeholder="Search conferences, topics or locations" aria-label="Search conference record">
-<label><select aria-label="Event type" id="type"><option value="">All contributions</option><option value="Talk">Oral presentations</option><option value="Poster">Posters</option><option value="Paper">Conference papers</option><option value="Session">Poster match</option><option value="Event">Other events</option></select></label>
-<label><select aria-label="Event year" id="eventYear"><option value="">All years</option></select></label></div>
-<div class="counts" role="group" aria-label="Browse contributions"><button data-group="Talk">15 oral presentations</button><button data-group="Poster">7 posters</button><button data-group="Paper">2 conference papers</button><button data-group="Session">1 poster match</button><button data-group="Event">9 other events</button></div>
-<p class="note">Includes coauthored work. Locations refer to the events.</p>
-<div id="records" aria-live="polite"></div>
-<div class="more"><button id="expandEvents" class="btn small"></button></div>
-</section>
-<div class="tinted"><section id="teaching" class="wrap block two">
-<div><div class="kicker">In the classroom</div><h2>Teaching &amp; mentoring</h2>
-<p>In the finite element lab, students can change a boundary condition and see how it changes the answer. I use exercises like this to help students connect equations to the choices they make as engineers.</p>
-<details open><summary>University teaching</summary><p>As a graduate teaching assistant at UL Lafayette, I led weekly Abaqus and SolidWorks labs, gave biomechanics lectures and supervised term projects. I also taught problem-solving sessions in mechanics of materials and system dynamics and evaluated engineering management projects.</p></details>
-<details><summary>Capstone design &amp; mentoring</summary><p>I co-supervised 15 undergraduates on three teams working on bioprinting, tissue characterization and surgical printer design. Our desktop bioprinter project became a <a href="https://doi.org/10.1016/j.stlm.2025.100212">peer-reviewed paper</a>. I also mentored three undergraduate researchers and trained at least 15 researchers in lab operations and safety.</p></details>
-<details><summary>TRIO Upward Bound</summary><p>I designed and taught engineering fundamentals for more than 160 pre-college students and coached 20 students in SeaPerch underwater robotics. As a part-time academic specialist, I continue to develop accessible course materials at UL Lafayette.</p></details>
-</div>
-<figure id="gallery"><button class="galleryPhoto" aria-label="Enlarge photograph"></button><figcaption aria-live="polite"></figcaption><div id="thumbs" aria-label="Photo gallery"></div></figure>
-</section>
-</div><section id="experience" class="block"><div class="wrap two">
-<div><div class="kicker">Background</div><h2>Experience</h2>
-<p>I began in mechanical design and boiler inspection in Bangladesh. My graduate work in South Korea and Louisiana took me from polymer composites to joint mechanics. Today I work with orthopedic surgeons in Minnesota.</p>
-<div class="actions"><a href="Asif-Istiak-Resume.pdf" download class="btn dark"><svg><use href="#download"/></svg>Industry résumé</a><a class="btn small" href="Asif-Istiak-CV.pdf" download><svg><use href="#download"/></svg>Academic CV</a></div>
-<div class="other"><details><summary>Earlier projects and competitions</summary><p>At BUET I led a team building a four-wheel steering model for MEchaThon and helped build an Arduino line-following robot for a competition at the Military Institute of Science and Technology. At Andong I built a laboratory website as a volunteer.</p></details>
-<details><summary>Professional training</summary><p>I completed laboratory safety, machinery and chemistry training at the Korea Research Institute of Bioscience and Biotechnology, a nuclear engineering course at BUET, scientific writing coursework through Institut Polytechnique de Paris and Korean language courses through Yonsei University.</p></details>
-<details><summary>Teaching and service</summary><p>Before graduate school I taught physics and chemistry to university applicants at Sunrise in Dhaka. At UL Lafayette I helped manage graduate professional development funding, evaluated K–12 engineering projects and served as a student representative. I also review manuscripts for HardwareX.</p></details></div></div>
-<div><div class="filters" role="group" aria-label="Background section" id="career"><button aria-pressed="true">Roles</button><button aria-pressed="false">Education</button><button aria-pressed="false">Honors</button></div><div id="timeline" aria-live="polite"></div></div>
-</div></section>
-<div class="tinted"><section class="wrap block" id="library"><div class="sectionhead"><div><div class="kicker">From my lab and classroom</div><h2>Engineering resources</h2></div><a href="https://www.youtube.com/channel/UCXwrDPa5Oq0FfQViaNqebDA" class="btn small">YouTube channel</a></div>
-<div class="films">
-<button data-film="examples"><img src="assets/step-38.webp" alt="" loading="lazy"><svg><use href="#play"/></svg><strong>Finite element simulations</strong>Five deal.II examples in ParaView</button>
-<button data-film="spinning"><img src="assets/meltspinning.webp" alt="" loading="lazy"><svg><use href="#play"/></svg><strong>Melt spinning</strong>Extruding polymer fibers with a robotic arm</button>
-<button data-film="winding"><img src="assets/winding.webp" alt="" loading="lazy"><svg><use href="#play"/></svg><strong>Filament winding</strong>Collecting aligned fibers on a mandrel</button>
-</div>
-<div class="shelf">
-<details><summary>Code, CAD models and tutorials</summary>
-<a href="https://github.com/asif-istiak/Advanced-Numerical-Analysis">Advanced numerical analysis · deal.II examples on GitHub</a>
-<a href="https://doi.org/10.17605/OSF.IO/3RBX6">Bioprinter conversion · CAD files on OSF</a>
-<a href="https://www.youtube.com/watch?v=LCFYUrZ65xY&amp;list=PL5XSt7MyIEvfcVQVLrOXp30GzVW5FbMm2">CMake tutorial series on YouTube</a>
-<a href="mailto:asif.istiak14@gmail.com?subject=Composite%20plate%20design%20code">Request the composite plate design code</a></details>
-<details id="upward"><summary>Upward Bound &amp; SeaPerch</summary><p>I developed lessons on basic engineering principles and underwater robotics. Students explored how propulsion and buoyancy influence a remotely operated vehicle, then tested their own designs.</p><a href="https://drive.google.com/drive/folders/1g0jLiFFaVqZgBDyfhH5KavWG6zFPCQWZ">Upward Bound slides, quizzes and feedback materials</a></details>
-<details><summary>Adhesion experiments</summary><div class="examples"><figure><img loading="lazy" src="assets/joint.webp" alt="Diagram comparing single and double lap joints"><figcaption>Lap joint configurations</figcaption></figure><figure><img loading="lazy" src="assets/CA.webp" alt="Contact angle measurement of a droplet"><figcaption>Contact angle measurement</figcaption></figure></div></details>
-<details id="activities"><summary>Leadership &amp; life beyond the lab</summary>
-<p>I served as secretary of the Bangladesh Student Association at UL Lafayette and as a graduate student representative in mechanical engineering. At BUET, I helped lead Environmental Watch and the Greater Khulna Association, hosted events and volunteered in student fundraising and tree planting.</p>
-<div class="examples"><figure><img loading="lazy" src="assets/anchor.webp" alt="Hosting a university event"><figcaption>Campus events</figcaption></figure><figure><img loading="lazy" src="assets/cricket.webp" alt="University cricket team"><figcaption>Cricket at BUET</figcaption></figure><figure><img loading="lazy" src="assets/baklai.webp" alt="Waterfall in Bangladesh"><figcaption>Trekking in Bangladesh</figcaption></figure></div></details>
-</div>
-</section>
-</div></main>
-<footer id="contact"><div class="wrap"><div class="kicker">Contact</div><h2>Get in touch</h2>
-<p>For faculty opportunities, engineering roles or research collaborations, reach me at</p>
-<a class="email" href="mailto:asif.istiak14@gmail.com">asif.istiak14@gmail.com</a>
+<section class="tinted"><div class="wrap block split feature">
+<figure class="classphoto"><button class="enlarge" aria-label="Enlarge TRIO class photo"><img src="assets/trio-class.webp" width="1536" height="778" alt="TRIO Upward Bound students working through an assignment in a UL Lafayette lecture hall" loading="lazy"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
+<figcaption>TRIO Upward Bound <span>·</span> University of Louisiana at Lafayette</figcaption></figure>
+<div><div class="kicker">Teaching &amp; mentoring</div><h2>Inside the classroom</h2>
+<p>What happens to a beam when we move one of its supports? I ask students to predict the result, run a simulation and explain any surprises.</p>
+<div class="actions"><a class="btn dark" href="teaching.html">Explore teaching</a>
+<a class="textlink" href="teaching.html#dealii"><svg aria-hidden="true"><use href="#play"/></svg>deal.II tutorials</a></div>
+</div></div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<div class="endgrid"><div><h2>Get in touch</h2>
+<p>For faculty positions, engineering roles and research collaborations</p>
+<a class="email" href="mailto:asif.istiak14@gmail.com">asif.istiak14@gmail.com</a></div>
+<div class="footlinks"><a href="Asif-Istiak-CV.pdf" download>Academic CV</a><a href="Asif-Istiak-Resume.pdf" download>Industry résumé</a><a href="resources.html">Engineering resources</a></div></div>
 <div class="foot"><span>© 2026 Asif Istiak, Ph.D.</span><div><a href="https://www.linkedin.com/in/asif-istiak/">LinkedIn</a><a href="https://scholar.google.com/citations?user=5C4HMT0AAAAJ">Google Scholar</a><a href="https://www.researchgate.net/profile/Asif-Istiak">ResearchGate</a><a href="https://github.com/asif-istiak">GitHub</a></div></div>
 </div></footer>
 <dialog id="modal" aria-labelledby="mtitle"><button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button><div id="content"></div></dialog>
