@@ -208,7 +208,7 @@ nav{gap:clamp(16px,1.8vw,32px)}
 body .impact:before{background:url(assets/impact.webp) center center/cover}
 @media(max-width:850px){.meetings,.films{gap:13px}.meetings img{aspect-ratio:1.42}.meetings strong,.meetings span{left:12px}.meetings strong{font-size:1.07rem}.meetings span{font-size:.84rem}.event{grid-template-columns:76px 1fr 95px}}
 @media(max-width:680px){.meetings,.films{grid-template-columns:1fr}.meetings img{aspect-ratio:2.45}.meetings strong,.meetings span{left:18px}.meetings button:not(:first-child){display:none}.films{gap:26px}#conferences .tools{flex-wrap:wrap}#conferences .tools input{flex-basis:100%}#conferences .tools label:first-of-type{flex:1}#conferences select{width:100%}.event{display:block}.event time{display:inline-block;margin-right:9px}.event h3{margin-top:6px}.event button{padding:10px 0 0}.counts{gap:7px 14px}.foot div{gap:12px}}
-.fluorescence{--pic:url(assets/fluorescence.webp);--pos:52%}
+.fluorescence{--pic:url(assets/nano-inhibitor.webp);--pos:0%}
 .cnn{--pic:url(assets/cnn.webp);--pos:44%}
 .filament{--pic:url(assets/filament.webp);--pos:33%}
 .laminate{--pic:url(assets/fiber.webp);--pos:50%}
