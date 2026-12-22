@@ -213,8 +213,6 @@ body .impact:before{background:url(assets/impact.webp) center center/cover}
 .filament{--pic:url(assets/filament.webp);--pos:33%}
 .laminate{--pic:url(assets/fiber.webp);--pos:50%}
 .bearing{--pic:url(assets/bearing.webp);--pos:40%}
-.heat{--pic:url(assets/htx1.webp);--pos:47%}
-.potato{--pic:url(assets/potato.webp);--pos:42%}
 #career{flex-wrap:wrap}
 .other{margin-top:25px}
 #experience .other p{font-size:1rem}
