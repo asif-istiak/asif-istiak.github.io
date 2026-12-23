@@ -35,7 +35,6 @@ header{position:sticky;z-index:5;top:0;background:#061426fa;color:#fff;border-bo
 header .brand img{display:block;width:100%;height:auto}
 nav{gap:clamp(14px,1.32vw,24px);color:#e3edf5;font-size:clamp(.94rem,1.06vw,1rem)}
 @media(min-width:1161px){header .bar{width:min(94%,1480px);gap:16px}}
-@media(min-width:1161px) and (max-width:1320px){.full-label{display:none}}
 nav a{position:relative;padding:10px 0;white-space:nowrap}
 nav a:first-child{display:none}
 nav a:after{content:'';position:absolute;bottom:0;left:0;right:0;background:var(--teal);height:2px;transform:scaleX(0);transition:transform .25s}
@@ -209,7 +208,7 @@ figcaption strong{display:block;color:var(--ink);font-size:1.12rem}
 #thumbs img{display:block;width:100%;aspect-ratio:1.38;object-fit:cover}
 #thumbs button[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:3px}
 .service h2{font-size:clamp(1.85rem,2.4vw,2.2rem)}
-#upward,#activities{scroll-margin-top:18px}
+#upward,#activities,#teaching-service{scroll-margin-top:18px}
 footer{background:var(--night);color:white;padding:68px 0 32px}
 .endgrid{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .footlinks{display:grid;gap:13px}
