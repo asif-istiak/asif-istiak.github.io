@@ -17,7 +17,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 if($('#research')){
- const home=$('nav a[href="#about"]'),projectsLink=$('nav a[href="#research"]');
+ const home=$('nav a[href="#home"]'),projectsLink=$('nav a[href="#research"]');
  function readingSection(){
    const inResearch=$('#research').getBoundingClientRect().top<=142;
    [home,projectsLink].forEach((a,i)=>{
