@@ -103,7 +103,7 @@ const photos=[
 function photo(i){
  let [f,t,c]=photos[i],img='<img loading="lazy" alt="'+t+'" src="assets/'+f+'.webp">';
  $('.galleryPhoto').innerHTML=img;$('.galleryPhoto').setAttribute('aria-label','Enlarge '+t);
- $('figcaption').innerHTML='<strong>'+t+'</strong>'+c;
+ $('#gallery figcaption').innerHTML='<strong>'+t+'</strong>'+c;
  $('.galleryPhoto').onclick=()=>openPanel('<h2 id="mtitle">'+t+'</h2>'+img.replace('loading="lazy"','class="media"')+'<p>'+c+'</p>',true);
  choose('#thumbs',$$('#thumbs button')[i])
 }
@@ -112,28 +112,6 @@ photos.forEach(([file,title],i)=>{
  button.innerHTML='<img loading="lazy" src="assets/'+file+'.webp" alt="'+title+'">';
  button.onclick=()=>photo(i);$('#thumbs').append(button)
 });photo(0);
-const career={
-Roles:[
-['Aug 2026 – Present','Research Fellow, Motion Analysis Laboratory','Mayo Clinic · Department of Orthopedic Surgery'],
-['Oct 2026 – Present','Academic Specialist, part-time','University of Louisiana at Lafayette · Special Services'],
-['2023 – 2026','Graduate Research & Teaching Assistant','University of Louisiana at Lafayette · 4M Lab'],
-['2021 – 2023','Graduate Research Assistant','Andong National University · SMMS Lab'],
-['Bangladesh','Mechanical design and boiler inspection','Silver Boiler Energy and PCF Feed Industries'],['2018','Engineering Intern','Chhatak Cement Company Limited, Bangladesh']],
-Education:[
-['2026','Ph.D. in Systems Engineering','Mechanical Engineering concentration · University of Louisiana at Lafayette'],
-['2025','M.Sc. in Mechanical Engineering','University of Louisiana at Lafayette'],
-['2023','M.Sc. in Mechanical Design Engineering','Andong National University, South Korea'],
-['2019','B.Sc. in Mechanical Engineering','Bangladesh University of Engineering and Technology']],
-Honors:[
-['2026','First Place, Research Showcase Video','University of Louisiana at Lafayette'],
-['2026','State and Regional Finalist','Three Minute Thesis'],
-['2025','Champion and People’s Choice Award','UL Lafayette Three Minute Thesis'],
-['2025','Louisiana Sustainable Development Goal Impact Award','Research grant · UL Lafayette'],
-['2023','Excellent Graduate Student and Researcher','Andong National University'],
-['2024 & 2025','Research Presentation Runner-Up','Engineering and Technology Week, UL Lafayette'],['2024','Research and Travel Grant and Graduate Student Association Scholarship','University of Louisiana at Lafayette'],['2022 – 2023','Bangladesh–Sweden Trust Fund Travel Grant','Graduate research travel'],['2022','Best Paper and Poster Award','Korean Society of Mechanical Engineers'],['2021 – 2022','Global Leader Scholarship and NRF research funding','Andong National University, South Korea'],['2021','Research Scholarship','Korea Ministry of Trade, Industry and Energy'],['2016 – 2018','Technical Scholarship','BUET, Bangladesh'],['2002 – 2011','Hermann Gmeiner Scholarship','Khulna, Bangladesh']]
-};
-function timeline(key){$('#timeline').innerHTML=career[key].map(([d,t,c])=>'<article><time>'+d+'</time><h3>'+t+'</h3><span>'+c+'</span></article>').join('')}
-timeline('Roles');$$('#career button').forEach(b=>b.onclick=()=>{choose('#career',b);timeline(b.textContent)});
 }
 if($('#wave')){
 const wave=$('#wave'),ctx=wave.getContext('2d');
@@ -208,9 +186,8 @@ $$('[data-film]').forEach(b=>b.onclick=()=>{
 function anchorDetails(){
  const item=document.getElementById(location.hash.slice(1));
  if(item?.tagName==='DETAILS'){item.open=true;item.scrollIntoView()}
- if($('#career')&&(location.hash==='#education'||location.hash==='#honors')){
-   $$('#career button')[location.hash==='#education'?1:2].click();
-   $('#career').scrollIntoView();
+ if($('#experience') && ['#education','#honors'].includes(location.hash)){
+   location.replace(location.hash.slice(1)+'.html');
  }
 }
 window.addEventListener('hashchange',anchorDetails);anchorDetails();
