@@ -2,8 +2,8 @@
 const events=[
 [2026,"Poster","Quantitative image analysis-driven computational framework reveals depth-dependent biomechanical impact of collagen degradation in articular cartilage","Orthopaedic Research Society Annual Meeting (ORS)","North Carolina, USA","S. Islam, A. Istiak, I. Kayes, T. R. Faisal","","ors"],
 [2026,"Session","Mechanobiology, therapeutics, and biomaterials","ORS Annual Meeting · Postdoctoral Fellow Match poster session","North Carolina, USA","Asif Istiak","","poster"],
-[2026,"Event","Three Minute Thesis · State competition","Louisiana Three Minute Thesis","Louisiana, USA","Asif Istiak","Finalist"],
-[2026,"Event","Three Minute Thesis · Regional competition","Conference of Southern Graduate Schools","USA","Asif Istiak","Finalist"],
+[2026,"Event","Three Minute Thesis · Louisiana state competition","Louisiana Three Minute Thesis","Baton Rouge, LA","Asif Istiak","Finalist","3mt-louisiana.jpg"],
+[2026,"Event","Three Minute Thesis · Regional final","Conference of Southern Graduate Schools","Baton Rouge, LA","Asif Istiak","Finalist","3mt-regional.webp"],
 [2026,"Event","Research Showcase · Video presentation","University of Louisiana at Lafayette","Lafayette, LA","Asif Istiak","First place"],
 [2025,"Talk","COMP and TIMP-3 synergistically restore mechanical integrity of enzyme-degenerated cartilage under different physiological loading","18th ICRS World Congress","Boston, MA","A. Istiak, A. S. Bahar Moni, T. R. Faisal","","icrs"],
 [2025,"Talk","Zone-specific cartilage mechanics following cartilage degradation: a combined AI (convolutional neural network) and FE approach","20th International Symposium on Computer Methods in Biomechanics and Biomedical Engineering (CMBBE)","Barcelona, Spain","S. Islam, A. Istiak, I. Kayes, T. R. Faisal"],

@@ -39,9 +39,13 @@ modal.onclose=()=>content.replaceChildren();
 $$('.enlarge').forEach(btn=>btn.onclick=()=>{
  const image=btn.querySelector('img').cloneNode();
  image.removeAttribute('width'); image.removeAttribute('height');
+ image.removeAttribute('loading');
  image.className='media';
- openPanel('<h2 id="mtitle">TRIO Upward Bound</h2>'+image.outerHTML+
-  '<p>Engineering fundamentals at the University of Louisiana at Lafayette.</p>',true);
+ const heading=document.createElement('h2'),caption=document.createElement('p');
+ heading.id='mtitle';
+ heading.textContent=btn.dataset.heading||'TRIO Upward Bound';
+ caption.textContent=btn.dataset.heading?image.alt:'Engineering fundamentals at the University of Louisiana at Lafayette.';
+ openPanel(heading.outerHTML+image.outerHTML+caption.outerHTML,true);
 });
 if($('#cards')){
 $('#watch').onclick=()=>{
@@ -152,7 +156,8 @@ const eventYear=$('#eventYear'),eventType=$('#type'),eventSearch=$('#eventSearch
 [...new Set(events.map(e=>e[0]))].forEach(y=>eventYear.add(new Option(y,y)));
 function eventPhoto(i){
  const [date,kind,title,venue,city,who,award,pic]=events[i];
- openPanel('<h2 id="mtitle">'+venue+' · '+date+'</h2><img class="media" src="assets/'+pic+'.webp" alt="'+title+'"><p>'+title+'</p>',true);
+ const filename=pic.includes('.')?pic:pic+'.webp';
+ openPanel('<h2 id="mtitle">'+venue+' · '+date+'</h2><img class="media" src="assets/'+filename+'" alt="'+title+'"><p>'+title+'</p>',true);
 }
 $$('[data-event]').forEach(b=>b.onclick=()=>eventPhoto(+b.dataset.event));
 let limit=6;
